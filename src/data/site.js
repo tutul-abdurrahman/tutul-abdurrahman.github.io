@@ -1,6 +1,10 @@
 export const EMAIL = 'tutul.abdurrahman@gmail.com'
-export const MAIL_PROJECT = `mailto:${EMAIL}?subject=Project%20enquiry`
-export const MAIL_INTEGRATION = `mailto:${EMAIL}?subject=Integration%20enquiry`
+export const mailtoUrl = (subject = 'Project enquiry') =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`
+export const gmailUrl = (subject = 'Project enquiry') =>
+  `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}`
+export const MAIL_PROJECT = mailtoUrl('Project enquiry')
+export const MAIL_INTEGRATION = mailtoUrl('Integration enquiry')
 
 export const LINKEDIN = 'https://www.linkedin.com/in/tutul-abdurrahman'
 export const SR_STUDIO = 'https://www.srwebstudio.com/'
@@ -20,7 +24,7 @@ export const nav = [
 ]
 
 export const stats = [
-  { value: '100+', label: 'Client projects' },
+  { value: '100+', label: 'Total builds shipped' },
   { value: '3', label: 'Studio teams' },
   { value: '2', label: 'Own products' },
   { value: '4+', label: 'Years in product' },
@@ -56,11 +60,11 @@ export const studios = [
 
 export const services = [
   {
-    name: 'Landing page',
-    desc: 'One page that sells one thing. Message, layout, responsive build, live on your domain.',
-    facts: ['Up to 5 sections', 'Copy structure', 'Deploy included'],
-    price: '$180',
-    time: '5 days',
+    name: 'Dashboard and product UI',
+    desc: 'The screens software lives in: flows, admin views, empty and error states, a component library.',
+    facts: ['Flows and wireframes', 'Dev-ready files', 'Design system'],
+    price: 'from $1,200',
+    time: '3 to 4 weeks',
   },
   {
     name: 'Site or CMS build',
@@ -70,18 +74,18 @@ export const services = [
     time: '2 to 3 weeks',
   },
   {
-    name: 'Dashboard and product UI',
-    desc: 'The screens software lives in: flows, admin views, empty and error states, a component library.',
-    facts: ['Flows and wireframes', 'Dev-ready files', 'Design system'],
-    price: 'from $1,200',
-    time: '3 to 4 weeks',
-  },
-  {
     name: 'Event and CRM wiring',
     desc: 'Two systems that should already talk to each other. I map the fields, build the connector and test it against the live API.',
     facts: ['Field mapping', 'Webhooks', 'Retries and errors'],
     price: 'from $450',
     time: 'per connector',
+  },
+  {
+    name: 'Landing page',
+    desc: 'One page that sells one thing. Message, layout, responsive build, live on your domain.',
+    facts: ['Up to 5 sections', 'Copy structure', 'Deploy included'],
+    price: '$180',
+    time: '5 days',
   },
 ]
 

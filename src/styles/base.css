@@ -116,11 +116,11 @@ figure {
 
 .section {
   position: relative;
-  padding-block: clamp(58px, 8vw, 108px);
+  padding-block: clamp(42px, 5.4vw, 72px);
 }
 
 .section + .section {
-  padding-top: clamp(20px, 3vw, 36px);
+  padding-top: clamp(16px, 2.2vw, 28px);
 }
 
 /* anchor targets clear the sticky header */
@@ -131,9 +131,9 @@ figure {
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-  gap: 28px 48px;
+  gap: 24px 48px;
   align-items: end;
-  margin-bottom: clamp(28px, 3.6vw, 46px);
+  margin-bottom: clamp(22px, 2.8vw, 34px);
 }
 
 .stack-sm {
@@ -212,6 +212,7 @@ h3 em {
   content: "";
   width: 6px;
   height: 6px;
+  flex: none;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);

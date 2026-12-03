@@ -42,7 +42,7 @@ export default function ProductCards() {
             </ul>
             {product.href ? (
               <span className="arrow-link product-cta">
-                See both kits
+                {product.ctaLabel || "See both kits"}
                 <Arrow />
               </span>
             ) : null}
@@ -52,7 +52,7 @@ export default function ProductCards() {
             <a
               className="product-hit"
               href={product.href}
-              aria-label={`${product.name}: see both kits`}
+              aria-label={`${product.name}: ${product.ctaLabel || "see both kits"}`}
             />
           ) : null}
         </Reveal>

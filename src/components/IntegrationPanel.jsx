@@ -1,6 +1,7 @@
 import Arrow from "./Arrow";
 import Reveal from "./Reveal";
 import { MAIL_INTEGRATION, integrations } from "../data/site";
+import { openEnquiry } from "../lib/enquiry";
 
 export default function IntegrationPanel() {
   return (
@@ -44,7 +45,17 @@ export default function IntegrationPanel() {
 
       <div className="int-foot">
         <p>Scoped per connector, from $450. One to two weeks including testing.</p>
-        <a className="arrow-link" href={MAIL_INTEGRATION}>
+        <a
+          className="arrow-link"
+          href={MAIL_INTEGRATION}
+          onClick={(event) => {
+            event.preventDefault();
+            openEnquiry({
+              title: "Talk about an integration",
+              subject: "Integration enquiry",
+            });
+          }}
+        >
           Talk about an integration
           <Arrow />
         </a>

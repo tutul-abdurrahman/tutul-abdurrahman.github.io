@@ -8,6 +8,7 @@
 .demo-card,
 .product,
 .collab-item,
+.case-next,
 .ledger,
 .contact-panel,
 .int-panel,
@@ -24,7 +25,8 @@
   .pcard:hover,
   .demo-card:hover,
   .product:hover,
-  .collab-item:hover {
+  .collab-item:hover,
+  .case-next:hover {
     transform: translateY(-6px);
     box-shadow: var(--glass-shadow), var(--lift-shadow);
   }

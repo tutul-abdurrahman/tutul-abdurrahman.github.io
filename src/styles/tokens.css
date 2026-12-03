@@ -131,7 +131,7 @@
   --panel: #14100e;
 
   --accent: #ff6a3d;
-  --accent-ink: #ffa98c;
+  --accent-ink: #ff6a3d;
   --accent-deep: #ff8258;
   --accent-on: #1f0d06;
   --accent-wash: rgba(255, 106, 61, 0.16);
@@ -159,8 +159,7 @@
   --glass-blur: blur(26px) saturate(135%);
   --glass-rim: rgba(255, 255, 255, 0.22);
   --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 2px 4px rgba(0, 0, 0, 0.5),
     0 22px 44px -26px rgba(0, 0, 0, 0.9),
     0 52px 90px -60px rgba(0, 0, 0, 0.9);

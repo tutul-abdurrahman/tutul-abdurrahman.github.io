@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import Atmosphere from "../components/Atmosphere";
 import ContactPanel from "../components/ContactPanel";
 import Footer from "../components/Footer";
@@ -5,12 +6,51 @@ import Header from "../components/Header";
 import IntegrationPanel from "../components/IntegrationPanel";
 import ProductCards from "../components/ProductCards";
 import Reveal from "../components/Reveal";
+import SrLogo from "../components/SrLogo";
 import Flow from "../components/Flow";
 import { rebelslab, zephyr } from "../data/work";
 import { studios } from "../data/site";
 
 function Card({ item, index = 0 }) {
   const delay = Math.min(index * 80, 240);
+
+  if (item.img && item.caseHref) {
+    return (
+      <Reveal as="article" className="pcard pcard-linked glass" delay={delay}>
+        <div className="pcard-shot">
+          <img src={item.img} alt={item.name} loading="lazy" />
+          {item.live ? <span className="chip chip-live">Live</span> : null}
+        </div>
+        <div className="pcard-body">
+          <span className="label">{item.client}</span>
+          <h3>{item.name}</h3>
+          <p>{item.role}</p>
+          <div className="pcard-actions">
+            <span className="arrow-link">
+              Case study
+              <Arrow />
+            </span>
+            {item.href ? (
+              <a
+                className="pcard-live-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+              >
+                Live site
+                <Arrow diag />
+              </a>
+            ) : null}
+          </div>
+        </div>
+        <a
+          className="product-hit"
+          href={item.caseHref}
+          aria-label={`${item.name}: open case study`}
+        />
+      </Reveal>
+    );
+  }
 
   if (item.img) {
     return (
@@ -35,8 +75,15 @@ function Card({ item, index = 0 }) {
     );
   }
 
+  const Tag = item.caseHref ? "a" : "article";
+
   return (
-    <Reveal as="article" className="pcard pcard-plain glass" delay={delay}>
+    <Reveal
+      as={Tag}
+      className="pcard pcard-plain glass"
+      href={item.caseHref}
+      delay={delay}
+    >
       <div className="body">
         <span className="label">{item.client}</span>
         <h3>{item.name}</h3>
@@ -56,7 +103,17 @@ function Card({ item, index = 0 }) {
             ))}
           </ul>
         ) : null}
-        {item.state ? <span className="chip chip-mute">{item.state}</span> : null}
+        <div className="wcard-foot-row">
+          {item.state ? (
+            <span className="chip chip-mute">{item.state}</span>
+          ) : null}
+          {item.caseHref ? (
+            <span className="arrow-link">
+              Case study
+              <Arrow />
+            </span>
+          ) : null}
+        </div>
       </div>
     </Reveal>
   );
@@ -105,21 +162,21 @@ export default function Work() {
 
             <div className="work-hero-grid">
               <div className="work-title">
-                <p className="eyebrow">Client work · 2022 to now</p>
+                <p className="eyebrow">Selected ledger · 12 featured · 2022 to now</p>
                 <h1 className="display">
                   Twelve projects. <em>Built to keep running.</em>
                 </h1>
                 <p className="lede">
-                  Course platforms, event systems, dashboards and the marketing
-                  sites around them. All of it started at SR Web Studio in Dhaka,
-                  then moved out to teams in the Netherlands and Spain. Where a
-                  link exists, it opens the real product.
+                  Twelve featured builds from over a hundred client projects
+                  delivered since 2022. Course platforms, event systems and
+                  integration dashboards for teams in the Netherlands, Spain and
+                  Australia, starting from SR Web Studio in Dhaka.
                 </p>
                 <div className="work-chips">
-                  <span className="chip">12 projects</span>
+                  <span className="chip">12 featured builds</span>
                   <span className="chip">3 studio teams</span>
                   <span className="chip">6 live products</span>
-                  <span className="chip chip-live">Two closed in 2026</span>
+                  <span className="chip chip-live">Open for EU &amp; AU teams</span>
                 </div>
               </div>
 
@@ -164,10 +221,10 @@ export default function Work() {
 
         <section className="ground-block" id="sr">
           <div className="shell">
-            <Reveal className="ground-card">
+            <Reveal className="ground-card glass">
               <div className="ground-head">
                 <span className="ground-logo">
-                  <img src={studios[0].logo} alt="SR Web Studio" loading="lazy" />
+                  <SrLogo />
                 </span>
                 <span className="ground-flag">Current team</span>
               </div>

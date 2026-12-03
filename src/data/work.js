@@ -9,9 +9,10 @@ export const rebelslab = {
     {
       name: "Centrum Hecht Opleidingen",
       client: "Rebelslab · live",
-      role: "Course platform for a psychotherapy school: the public site, the admin view, and the CMS a non-technical team uses to publish courses.",
+      role: "First designer from zero: the dedicated Opleidingen course academy (separate from the main clinical site), admin view, and non-technical CMS.",
       img: "/assets/clients/centrum.webp",
       href: "https://centrumhechtopleidingen.nl/",
+      caseHref: "/case-study/centrum-hecht-opleidingen/",
       live: true,
     },
     {
@@ -64,9 +65,10 @@ export const zephyr = {
     {
       name: "ZappContact",
       client: "Zephyr · live",
-      role: "Lead-scanning PWA for trade shows. Mobile capture, contact dashboard, offline states and a Swoogo sync, designed end to end.",
+      role: "First designer from zero: lead-scanning PWA for trade shows. Mobile capture, contact dashboard, offline states and native Swoogo sync.",
       img: "/assets/clients/zappcontact.webp",
       href: "https://zappcontact.com/",
+      caseHref: "/case-study/zappcontact/",
       live: true,
     },
     {
@@ -74,6 +76,7 @@ export const zephyr = {
       client: "Zephyr · client platform",
       role: "The bridge between Swoogo and everything else. Integration setup, client onboarding and the screens the delivery team runs live events from.",
       state: "Behind a login",
+      caseHref: "/case-study/uniloop/",
       flow: [
         ["Swoogo", "Dashboard", "CRM"],
         ["CRM", "Dashboard", "Swoogo"],
@@ -85,8 +88,9 @@ export const zephyr = {
     {
       name: "Uniloop",
       client: "Zephyr · Australia",
-      role: "Zephyr's white-label event platform for Australian universities. Multi-tenant dashboard for ACU, UOW and Sydney, plus the event pages and themes their students land on.",
+      role: "First designer from zero: white-label multi-tenant event platform for ACU, UOW and Sydney University, plus event pages and themes.",
       state: "Behind a login",
+      caseHref: "/case-study/uniloop/",
       facts: ["Multi-tenant UX", "Event themes", "Client support"],
     },
   ],
@@ -114,6 +118,8 @@ export const zephyr = {
 export const ownProducts = [
   {
     name: "RentFlow",
+    href: "/case-study/rentflow/",
+    ctaLabel: "Read case study",
     tags: ["Live", "Own product"],
     lede: "Bangla-first rent and bill admin for one property in Mirpur, Dhaka. Prototyped fast, then tested screen by screen against the real month.",
     body: "Meter readings split electricity and water across five rooms, previous dues carry forward, loan instalments sit beside rent, and every bill prints as an A4 slip with a receipt to match. React 19, TypeScript, Supabase.",
@@ -138,15 +144,19 @@ export const ownProducts = [
     body: "Swiss, Luxury, Bauhaus, NeoBrutalism, Editorial Serif and 25 more on the landing side. BentoBox, TerminalCLI, GalleryDark and 10 more for portfolios. Type, colour, spacing, components and motion are set before a single section gets written.",
     facts: ["30+ landing prompts", "13 portfolio prompts", "Instant download"],
     images: {
-      alt: "Prompt kit covers",
+      alt: "Prompt kit live output previews",
       slides: [
         {
-          src: "/assets/products/landing-prompts-cover.png",
-          label: "Landing page kit, $49",
+          src: "/assets/shots/japanese-zen.webp",
+          label: "Landing kit · Japanese Zen ($49)",
         },
         {
-          src: "/assets/products/portfolio-prompts-cover.png",
-          label: "Portfolio kit, $19",
+          src: "/assets/shots/editorial-serif.webp",
+          label: "Landing kit · Editorial Serif ($49)",
+        },
+        {
+          src: "/assets/shots/bento.webp",
+          label: "Portfolio kit · Bento ($19)",
         },
       ],
     },
@@ -157,17 +167,19 @@ export const featured = [
   {
     name: "Centrum Hecht Opleidingen",
     client: "Rebelslab · Netherlands",
-    role: "Course platform, admin view and the CMS the school runs itself.",
+    role: "0-to-1 course platform, admin view and non-tech CMS for a Dutch therapy academy.",
     img: "/assets/clients/centrum.webp",
-    href: "https://centrumhechtopleidingen.nl/",
+    href: "/case-study/centrum-hecht-opleidingen/",
+    isCase: true,
     size: "wide",
   },
   {
     name: "ZappContact",
     client: "Zephyr · Spain",
-    role: "Lead-scanning PWA for trade shows, with a live Swoogo sync.",
+    role: "0-to-1 trade-show lead PWA across four user roles, offline queue and Swoogo sync.",
     img: "/assets/clients/zappcontact.webp",
-    href: "https://zappcontact.com/",
+    href: "/case-study/zappcontact/",
+    isCase: true,
     size: "half",
   },
   {
@@ -179,9 +191,11 @@ export const featured = [
     size: "even",
   },
   {
-    name: "Zephyr Dashboard",
-    client: "Zephyr · client platform",
-    role: "The bridge between Swoogo and everything else. Integration setup, client onboarding and the screens the delivery team runs live events from.",
+    name: "Uniloop & Zephyr Bridge",
+    client: "Zephyr · Australia & Spain",
+    role: "0-to-1 multi-tenant university event platform (ACU, UOW, Sydney) and the two-way Swoogo-CRM integration dashboard.",
+    href: "/case-study/uniloop/",
+    isCase: true,
     size: "text",
     flow: [
       ["Swoogo", "Dashboard", "CRM"],
@@ -189,7 +203,7 @@ export const featured = [
     ],
     flowNote:
       "Both directions, and a record can make several passes before it settles.",
-    facts: ["Integration flows", "Prototypes and demos", "Developer handoff"],
+    facts: ["Multi-tenant UX", "Integration flows", "Developer handoff"],
   },
   {
     name: "12 projects. One ground.",

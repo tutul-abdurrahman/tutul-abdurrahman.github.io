@@ -1,6 +1,7 @@
 import Arrow from "./Arrow";
 import Reveal from "./Reveal";
-import { EMAIL, MAIL_PROJECT, SR_STUDIO } from "../data/site";
+import { MAIL_PROJECT, SR_STUDIO, gmailUrl } from "../data/site";
+import { openEnquiry } from "../lib/enquiry";
 
 export default function ContactPanel() {
   return (
@@ -15,15 +16,26 @@ export default function ContactPanel() {
             Tell me what you are building and when it needs to be live. I will
             reply within a day with a scope and a price.
           </p>
-          <div>
-            <a className="contact-mail" href={MAIL_PROJECT}>
-              {EMAIL}
-            </a>
-          </div>
           <div className="cta-row">
-            <a className="btn btn-primary" href={MAIL_PROJECT}>
+            <a
+              className="btn btn-primary"
+              href={MAIL_PROJECT}
+              onClick={(event) => {
+                event.preventDefault();
+                openEnquiry({ title: "Start a project", subject: "Project enquiry" });
+              }}
+            >
               Start a project
               <Arrow />
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={gmailUrl("Project enquiry")}
+              target="_blank"
+              rel="noopener"
+            >
+              Compose in Gmail
+              <Arrow diag />
             </a>
             <a
               className="btn btn-ghost"

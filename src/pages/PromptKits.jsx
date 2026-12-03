@@ -117,8 +117,8 @@ export default function PromptKits() {
                   one HTML file comes back that opens, edits and deploys as it is.
                 </p>
                 <p>
-                  The pages on this page are the previews that ship with the kits,
-                  so you can click through before you buy.
+                  Every preview below ships inside the kits, so you can click
+                  through the live pages before you buy.
                 </p>
               </aside>
             </div>

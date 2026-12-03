@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { MAIL_PROJECT, nav } from "../data/site";
 import Arrow from "./Arrow";
+import EnquiryDialog from "./EnquiryDialog";
 import ThemeToggle from "./ThemeToggle";
+import { openEnquiry } from "../lib/enquiry";
 
 function Mark() {
   return (
@@ -90,7 +92,14 @@ export default function Header({ current = "home" }) {
 
         <div className="head-actions">
           <ThemeToggle />
-          <a className="btn btn-primary btn-sm" href={MAIL_PROJECT}>
+          <a
+            className="btn btn-primary btn-sm"
+            href={MAIL_PROJECT}
+            onClick={(event) => {
+              event.preventDefault();
+              openEnquiry({ title: "Start a project", subject: "Project enquiry" });
+            }}
+          >
             Start a project
           </a>
           <button
@@ -121,11 +130,20 @@ export default function Header({ current = "home" }) {
               <Arrow />
             </a>
           ))}
-          <a className="btn btn-primary" href={MAIL_PROJECT} onClick={() => setOpen(false)}>
+          <a
+            className="btn btn-primary"
+            href={MAIL_PROJECT}
+            onClick={(event) => {
+              event.preventDefault();
+              setOpen(false);
+              openEnquiry({ title: "Start a project", subject: "Project enquiry" });
+            }}
+          >
             Start a project
           </a>
         </div>
       </div>
+      <EnquiryDialog />
     </header>
   );
 }

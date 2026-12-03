@@ -11,6 +11,7 @@ import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Flow from '../components/Flow'
 import { featured } from '../data/work'
+import { openEnquiry } from '../lib/enquiry'
 import {
   MAIL_PROJECT,
   services,
@@ -25,8 +26,14 @@ function FeatureCard({ item, index = 0 }) {
   const delay = Math.min(index * 80, 320);
 
   if (item.size === 'text') {
+    const Tag = item.href ? 'a' : 'div';
     return (
-      <Reveal className="wcard wcard-text glass" delay={delay}>
+      <Reveal
+        as={Tag}
+        className="wcard wcard-text glass"
+        href={item.href}
+        delay={delay}
+      >
         <div className="body">
           <p className="label">{item.client}</p>
           <h3>{item.name}</h3>
@@ -44,7 +51,15 @@ function FeatureCard({ item, index = 0 }) {
             ))}
           </ul>
         ) : null}
-        <span className="chip chip-mute">Behind a login</span>
+        <div className="wcard-foot-row">
+          <span className="chip chip-mute">Behind a login</span>
+          {item.href ? (
+            <span className="arrow-link">
+              Read case study
+              <Arrow />
+            </span>
+          ) : null}
+        </div>
       </Reveal>
     )
   }
@@ -82,8 +97,8 @@ function FeatureCard({ item, index = 0 }) {
       as="a"
       className={`wcard glass${sizeClass}`}
       href={item.href}
-      target="_blank"
-      rel="noopener"
+      target={item.isCase ? undefined : '_blank'}
+      rel={item.isCase ? undefined : 'noopener'}
       delay={delay}
     >
       <div className="wcard-shot">
@@ -92,8 +107,11 @@ function FeatureCard({ item, index = 0 }) {
       <div className="wcard-body">
         <div className="wcard-top">
           <p className="label">{item.client}</p>
-          <span className="wcard-arrow" aria-hidden="true">
-            <Arrow diag />
+          <span className="wcard-top-right">
+            {item.isCase ? <span className="wcard-case-tag">Case study</span> : null}
+            <span className="wcard-arrow" aria-hidden="true">
+              <Arrow diag={!item.isCase} />
+            </span>
           </span>
         </div>
         <h3>{item.name}</h3>
@@ -136,22 +154,31 @@ export default function Home() {
           <div className="shell">
             <div className="hero-bento">
               <Reveal className="hero-copy glass">
-                <p className="eyebrow">Dhaka, Bangladesh · open for work</p>
+                <p className="eyebrow">Dhaka · SaaS, Dashboards &amp; Ops · Open for work</p>
                 <h1 className="display">
                   I design the product. <em>Then I build it.</em>
                 </h1>
                 <p className="lede">
-                  Four years of UX, design systems and CMS work. It started at
-                  SR Web Studio in Dhaka, then grew into work with teams in the
-                  Netherlands and Spain, and university clients in Australia.
-                  From the first flow to the admin screen someone uses every
-                  day.
+                  Four years as the first product designer on 0-to-1 SaaS
+                  platforms, admin dashboards and CMS products, taking them from
+                  first flow to live build. Teams in the Netherlands, Spain and
+                  Australian universities, starting from SR Web Studio in Dhaka.
                 </p>
                 <div className="cta-row">
                   <a className="btn btn-primary" href="#work">
                     See client work
                   </a>
-                  <a className="btn btn-ghost" href={MAIL_PROJECT}>
+                  <a
+                    className="btn btn-ghost"
+                    href={MAIL_PROJECT}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openEnquiry({
+                        title: 'Start a project',
+                        subject: 'Project enquiry',
+                      });
+                    }}
+                  >
                     Start a project
                   </a>
                 </div>
@@ -170,7 +197,7 @@ export default function Home() {
                 <div className="portrait-meta">
                   <span className="portrait-now">Open for work</span>
                   <h2>Abdur Rahman Tutul</h2>
-                  <p>Product designer and builder</p>
+                  <p>Product designer · SaaS, Dashboards &amp; Ops</p>
                 </div>
               </Reveal>
 
@@ -232,13 +259,13 @@ export default function Home() {
         <section className="section" id="work">
           <div className="shell">
             <SectionHead
-              label="Selected client work"
+              label="Selected case studies"
               title={
                 <>
                   Shipped, <em>not shelved.</em>
                 </>
               }
-              note="Live sites and platforms I designed, built or maintained. Every card opens the real thing. No mockups, no case-study theatre."
+              note="0-to-1 products I designed from scratch, built or wired up. Open a card for the visual case study or the live product."
             />
 
             <div className="work-mosaic">
@@ -300,7 +327,17 @@ export default function Home() {
                   White-label work, a retainer or a migration nobody wants to
                   touch. Tell me the outline and I will price it honestly.
                 </p>
-                <a className="btn btn-ghost" href={MAIL_PROJECT}>
+                <a
+                  className="btn btn-ghost"
+                  href={MAIL_PROJECT}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    openEnquiry({
+                      title: 'Ask for a quote',
+                      subject: 'Project quote enquiry',
+                    });
+                  }}
+                >
                   Ask for a quote
                   <Arrow />
                 </a>
