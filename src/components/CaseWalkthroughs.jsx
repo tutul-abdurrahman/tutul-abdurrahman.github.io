@@ -362,8 +362,8 @@ export function RentFlowWalkthrough({ study, onZoom }) {
       <section className="cs-band">
         <div className="shell">
           <Reveal className="cs-band-head">
-            <span className="label">Shipped UI · React 19 + TypeScript + Supabase</span>
-            <h2>Built for Mirpur rent collection, not generic Western invoices.</h2>
+            <span className="label">Shipped UI · 36-screen Cobalt-Ivory system</span>
+            <h2>Built for Dhaka landlords, scaled to multi-tenant SaaS.</h2>
           </Reveal>
 
           <Reveal className="cs-stage glass">
@@ -389,12 +389,12 @@ export function RentFlowWalkthrough({ study, onZoom }) {
                 <p className="cs-stage-desc">{screen.caption}</p>
                 <div className="cs-kv-list">
                   <div className="cs-kv">
-                    <b>Mixed Bangla &amp; tabular figures</b>
-                    <span>Names stay legible in Bangla while ৳ numbers align column-by-column.</span>
+                    <b>Bilingual EN / বাংলা &amp; tabular ৳</b>
+                    <span>English-first with instant Bangla switching while every ৳ figure aligns column-by-column.</span>
                   </div>
                   <div className="cs-kv">
-                    <b>A4 landscape door slips</b>
-                    <span>Configured directly for print margins so tenants receive paper slips without re-entry.</span>
+                    <b>6-up A4 slips &amp; role governance</b>
+                    <span>Prints multi-slip A4 sheets alongside Owner, Manager, Caretaker and /admin permissions.</span>
                   </div>
                 </div>
               </div>

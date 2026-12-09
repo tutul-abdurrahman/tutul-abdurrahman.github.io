@@ -121,18 +121,28 @@ export const ownProducts = [
     href: "/case-study/rentflow/",
     ctaLabel: "Read case study",
     tags: ["Live", "Own product"],
-    lede: "Bangla-first rent and bill admin for one property in Mirpur, Dhaka. Prototyped fast, then tested screen by screen against the real month.",
-    body: "Meter readings split electricity and water across five rooms, previous dues carry forward, loan instalments sit beside rent, and every bill prints as an A4 slip with a receipt to match. React 19, TypeScript, Supabase.",
-    facts: ["React 19", "TypeScript", "Supabase"],
+    lede: "Multi-tenant rent and utility SaaS built for Dhaka landlords. Redesigned into a Cobalt-Ivory 36-screen system with live EN / বাংলা switching.",
+    body: "Sub-meter electricity and owner-shared water splits, carried dues, 6-up A4 slip printing, multi-property /admin governance, and 147 automated tests. Built end to end with React 19, TypeScript, Tailwind v4 and Supabase.",
+    facts: ["React 19", "Supabase RLS", "36 screens"],
     images: {
-      alt: "RentFlow",
+      alt: "RentFlow Cobalt-Ivory SaaS screens",
       slides: [
         {
-          src: "/assets/clients/rentflow-summary.webp",
-          label: "Monthly summary",
+          src: "/assets/cases/screens/rf-dashboard.png",
+          label: "Dashboard & due queue",
         },
-        { src: "/assets/clients/rentflow-bill.webp", label: "Bill and receipt" },
-        { src: "/assets/clients/rentflow-tenants.webp", label: "Tenants" },
+        {
+          src: "/assets/cases/screens/rf-summary.png",
+          label: "Monthly ledger",
+        },
+        {
+          src: "/assets/cases/screens/rf-bills.png",
+          label: "6-up A4 slip print",
+        },
+        {
+          src: "/assets/cases/screens/rf-welcome.png",
+          label: "Landing & room calculator",
+        },
       ],
     },
   },
