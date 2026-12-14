@@ -10,7 +10,6 @@ import ProductCards from '../components/ProductCards'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Flow from '../components/Flow'
-import UniloopBases from '../components/UniloopBases'
 import { featured } from '../data/work'
 import { openEnquiry } from '../lib/enquiry'
 import {
@@ -277,7 +276,6 @@ export default function Home() {
           </div>
         </section>
 
-        <UniloopBases />
 
         <section className="section" id="products">
           <div className="shell">
