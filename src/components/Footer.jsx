@@ -1,4 +1,4 @@
-import { EMAIL, GITHUB, LINKEDIN, MAIL_PROJECT, SR_STUDIO } from "../data/site";
+import { EMAIL, GITHUB, LINKEDIN, MAIL_PROJECT, RAYBOX_URL, SR_STUDIO } from "../data/site";
 import Arrow from "./Arrow";
 
 export default function Footer() {
@@ -29,6 +29,11 @@ export default function Footer() {
             </li>
             <li>
               <a href="/prompt-kit/">Prompt kits</a>
+            </li>
+            <li>
+              <a href={RAYBOX_URL} target="_blank" rel="noopener">
+                RayBox game
+              </a>
             </li>
             <li>
               <a href="/#services">Services and rates</a>

@@ -9,6 +9,7 @@ export const MAIL_INTEGRATION = mailtoUrl('Integration enquiry')
 export const LINKEDIN = 'https://www.linkedin.com/in/tutul-abdurrahman'
 export const SR_STUDIO = 'https://www.srwebstudio.com/'
 export const GITHUB = 'https://github.com/tutul-abdurrahman'
+export const RAYBOX_URL = 'https://tutul-abdurrahman.itch.io/raybox'
 
 /* The two prompt kits, both live on Gumroad. */
 export const KIT_LANDING_URL =
@@ -26,7 +27,7 @@ export const nav = [
 export const stats = [
   { value: '100+', label: 'Total builds shipped' },
   { value: '3', label: 'Studio teams' },
-  { value: '2', label: 'Own products' },
+  { value: '3', label: 'Own products' },
   { value: '4+', label: 'Years in product' },
 ]
 

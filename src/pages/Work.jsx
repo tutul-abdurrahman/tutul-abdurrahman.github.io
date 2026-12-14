@@ -310,7 +310,7 @@ export default function Work() {
             <GroupHead
               label="Products of my own"
               title="Built by me"
-              tag="Two products"
+              tag="Three products"
             />
 
             <ProductCards />
