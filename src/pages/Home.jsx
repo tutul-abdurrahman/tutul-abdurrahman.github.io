@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Atmosphere from '../components/Atmosphere'
 import Arrow from '../components/Arrow'
 import Clock from '../components/Clock'
@@ -122,6 +122,36 @@ function FeatureCard({ item, index = 0 }) {
 }
 
 export default function Home() {
+  const [greeting, setGreeting] = useState(null)
+
+  /* Christmas card: asked for after the hero paints, and only in the Dec 24-26
+     window (or ?greeting=1). Outside the window no extra code or media loads. */
+  useEffect(() => {
+    let alive = true
+    let timer = 0
+
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => {
+        import('../lib/greeting')
+          .then(({ shouldShowGreeting }) => {
+            if (!alive || !shouldShowGreeting()) return
+            return import('../components/Greeting.jsx').then(
+              ({ default: Greeting }) => {
+                if (alive) setGreeting({ Component: Greeting })
+              }
+            )
+          })
+          .catch(() => {})
+      }, 260)
+    })
+
+    return () => {
+      alive = false
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [])
+
   /* Arriving from another page with /#services or /#about: the target is
      rendered after mount, so the browser's own jump misses it. */
   useEffect(() => {
@@ -455,6 +485,10 @@ export default function Home() {
       </main>
 
       <Footer />
+
+      {greeting ? (
+        <greeting.Component onClose={() => setGreeting(null)} />
+      ) : null}
     </>
   )
 }
