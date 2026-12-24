@@ -20,6 +20,7 @@
   padding: clamp(14px, 2.4vh, 28px) clamp(12px, 3vw, 40px);
   color: var(--gr-paper);
   font-family: var(--font-body);
+  /* translucent scrim + blur: the portfolio home stays visible underneath */
   background:
     radial-gradient(
       560px 420px at 84% 6%,
@@ -36,10 +37,12 @@
       rgba(255, 106, 61, 0.1),
       transparent 70%
     ),
-    var(--gr-ink);
+    linear-gradient(180deg, rgba(4, 7, 14, 0.8), rgba(4, 7, 14, 0.88));
   overflow: hidden;
   overscroll-behavior: contain;
   isolation: isolate;
+  -webkit-backdrop-filter: blur(6px) saturate(0.95);
+  backdrop-filter: blur(6px) saturate(0.95);
   animation: gr-fade 0.45s var(--ease-out) backwards;
   transition: opacity 0.22s ease;
 }
@@ -58,10 +61,12 @@
   background: radial-gradient(
     120% 90% at 50% 44%,
     transparent 52%,
-    rgba(2, 4, 8, 0.62) 100%
+    rgba(2, 4, 8, 0.52) 100%
   );
 }
 
+/* the page stays visible behind the scrim; the backdrop blur softens it so the
+   film reads as a card floating over the portfolio */
 .gr-inner {
   position: relative;
   z-index: 1;
@@ -84,6 +89,7 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
+  animation: gr-drop 0.5s var(--ease-out) 0.08s backwards;
 }
 
 .gr-brand {
@@ -180,10 +186,11 @@
     0 34px 80px -28px rgba(0, 0, 0, 0.9),
     0 0 110px -36px rgba(245, 193, 105, 0.3);
   isolation: isolate;
-  animation: gr-rise 0.65s var(--ease-out) 0.05s backwards;
+  animation: gr-rise 0.85s var(--ease-out) 0.06s backwards;
 }
 
 .gr-poster,
+.gr-endcard,
 .gr-video {
   position: absolute;
   inset: 0;
@@ -199,8 +206,23 @@
   -webkit-user-drag: none;
 }
 
-/* the poster stays underneath; the video fades in while playing and fades
-   back out at the end (last frame is the fade-to-black), leaving the card */
+/* the opening still sits under the film so the card opens on the same
+   night-sky frame the film starts on; the greeting end card fades in above
+   while the film is idle, has ended, or failed */
+.gr-endcard {
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  background: var(--gr-ink);
+  transition: opacity 0.32s ease;
+}
+
+.gr-frame.is-card .gr-endcard {
+  opacity: 1;
+}
+
+/* the video fades in while playing and fades back at the end (last frame is
+   the fade-to-black), leaving the card */
 .gr-video {
   opacity: 0;
   background: var(--gr-ink);
@@ -251,6 +273,7 @@
   justify-content: space-between;
   gap: 10px 12px;
   min-height: 46px;
+  animation: gr-lift 0.7s var(--ease-out) 0.24s backwards;
 }
 
 .gr-bar-left {
@@ -403,11 +426,33 @@
 @keyframes gr-rise {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translate3d(0, 46px, 0) scale(0.955);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gr-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gr-lift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -491,7 +536,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gr,
-  .gr-frame {
+  .gr-head,
+  .gr-frame,
+  .gr-bar {
     animation: none;
   }
 
@@ -503,6 +550,7 @@
   .gr-btn-primary svg,
   .gr-skip,
   .gr-video,
+  .gr-endcard,
   .gr-progress {
     transition: none;
   }

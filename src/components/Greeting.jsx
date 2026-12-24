@@ -4,7 +4,8 @@ import { completeGreeting } from "../lib/greeting";
 import Arrow from "./Arrow";
 import "../styles/greeting.css";
 
-const POSTER = "/greeting/poster.jpg";
+const END_CARD = "/greeting/poster.jpg";
+const OPENING_STILL = "/greeting/opening.jpg";
 const FILM_DESKTOP = "/greeting/santa-1159-site-1080p.mp4";
 const FILM_COMPACT = "/greeting/santa-1159-site-720p.mp4";
 
@@ -371,11 +372,15 @@ export default function Greeting({ onClose }) {
 
         <div className="gr-stage">
           <div
-            className={`gr-frame${phase === "playing" ? " is-playing" : ""}`}
+            className={`gr-frame${phase === "playing" ? " is-playing" : ""}${
+                phase === "idle" || phase === "ended" || phase === "error"
+                  ? " is-card"
+                  : ""
+              }`}
           >
             <img
               className="gr-poster"
-              src={POSTER}
+              src={OPENING_STILL}
               alt=""
               aria-hidden="true"
               draggable="false"
@@ -383,7 +388,6 @@ export default function Greeting({ onClose }) {
             <video
               ref={videoRef}
               className="gr-video"
-              poster={POSTER}
               preload="none"
               playsInline
               muted={!soundOn}
@@ -399,6 +403,13 @@ export default function Greeting({ onClose }) {
                 setPhase("error");
               }}
               onTimeUpdate={handleTimeUpdate}
+            />
+            <img
+              className="gr-endcard"
+              src={END_CARD}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
             />
             <div className="gr-progress" aria-hidden="true">
               <span ref={barRef} className="gr-progress-bar" />
