@@ -12,6 +12,7 @@ import SectionHead from '../components/SectionHead'
 import Flow from '../components/Flow'
 import { featured } from '../data/work'
 import { openEnquiry } from '../lib/enquiry'
+import { shouldShowGreeting } from '../lib/greeting'
 import {
   MAIL_PROJECT,
   services,
@@ -132,14 +133,10 @@ export default function Home() {
 
     const frame = requestAnimationFrame(() => {
       timer = window.setTimeout(() => {
-        import('../lib/greeting')
-          .then(({ shouldShowGreeting }) => {
-            if (!alive || !shouldShowGreeting()) return
-            return import('../components/Greeting.jsx').then(
-              ({ default: Greeting }) => {
-                if (alive) setGreeting({ Component: Greeting })
-              }
-            )
+        if (!alive || !shouldShowGreeting()) return
+        import('../components/Greeting.jsx')
+          .then(({ default: Greeting }) => {
+            if (alive) setGreeting({ Component: Greeting })
           })
           .catch(() => {})
       }, 260)

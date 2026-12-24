@@ -12,6 +12,23 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/* The film file is only requested once playback is actually wanted (the
+   autoplay attempt, or a Play/Replay click), so reduced-motion and
+   blocked-autoplay visitors get just the poster and a Play button. */
+function armVideo(video, src) {
+  video.preload = "auto";
+  if (!video.getAttribute("src")) {
+    video.src = src;
+    video.load();
+  }
+}
+
+function disarmVideo(video) {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
 /* Phones (portrait or landscape) and save-data connections get the 2.5 MB
    720p cut; everyone else the 1080p one. */
 function pickFilm() {
@@ -123,8 +140,10 @@ export default function Greeting({ onClose }) {
   const barRef = useRef(null);
   const enterRef = useRef(null);
   const soundRef = useRef(null);
+  const replayRef = useRef(null);
   const closingRef = useRef(false);
   const moveFocusToSoundRef = useRef(false);
+  const moveFocusToReplayRef = useRef(false);
   const closeTimerRef = useRef(0);
 
   /* Lock the page behind the card, start muted autoplay (unless reduced
@@ -151,12 +170,14 @@ export default function Greeting({ onClose }) {
 
     if (video && !reduced) {
       video.muted = true;
+      armVideo(video, film);
       const attempt = video.play();
       if (attempt && typeof attempt.catch === "function") {
-        attempt.catch(() => {
-          if (videoRef.current === video) {
-            setPhase((current) => (current === "pending" ? "idle" : current));
-          }
+        attempt.catch((error) => {
+          if (closingRef.current || error?.name === "AbortError") return;
+          if (videoRef.current !== video) return;
+          disarmVideo(video);
+          setPhase((current) => (current === "pending" ? "idle" : current));
         });
       }
     }
@@ -176,7 +197,7 @@ export default function Greeting({ onClose }) {
         previousFocus.focus({ preventScroll: true });
       }
     };
-  }, [reduced]);
+  }, [film, reduced]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -189,6 +210,13 @@ export default function Greeting({ onClose }) {
     if (phase !== "playing" || !moveFocusToSoundRef.current) return;
     moveFocusToSoundRef.current = false;
     soundRef.current?.focus({ preventScroll: true });
+  }, [phase]);
+
+  /* When the film ends the sound toggle unmounts; hand focus to Replay. */
+  useEffect(() => {
+    if (phase !== "ended" || !moveFocusToReplayRef.current) return;
+    moveFocusToReplayRef.current = false;
+    replayRef.current?.focus({ preventScroll: true });
   }, [phase]);
 
   const close = useCallback(() => {
@@ -217,6 +245,7 @@ export default function Greeting({ onClose }) {
         setSoundOn(true);
         video.muted = false;
       }
+      armVideo(video, film);
       if (restart) {
         try {
           video.currentTime = 0;
@@ -229,17 +258,20 @@ export default function Greeting({ onClose }) {
       moveFocusToSoundRef.current = true;
       const attempt = video.play();
       if (attempt && typeof attempt.catch === "function") {
-        attempt.catch(() => {
+        attempt.catch((error) => {
           moveFocusToSoundRef.current = false;
+          /* pause() during close rejects a pending play() with AbortError */
+          if (closingRef.current || error?.name === "AbortError") return;
+          disarmVideo(video);
           setPhase((current) => {
             if (current === "pending") return "idle";
-            if (current === "ended") return "error";
+            if (current === "idle" || current === "ended") return "error";
             return current;
           });
         });
       }
     },
-    [soundOn]
+    [film, soundOn]
   );
 
   const handleTimeUpdate = () => {
@@ -254,6 +286,9 @@ export default function Greeting({ onClose }) {
 
   const handleEnded = () => {
     if (barRef.current) barRef.current.style.transform = "scaleX(1)";
+    if (document.activeElement === soundRef.current) {
+      moveFocusToReplayRef.current = true;
+    }
     setPhase("ended");
   };
 
@@ -348,16 +383,21 @@ export default function Greeting({ onClose }) {
             <video
               ref={videoRef}
               className="gr-video"
-              src={film}
               poster={POSTER}
-              preload="auto"
+              preload="none"
               playsInline
               muted={!soundOn}
               tabIndex={-1}
               aria-hidden="true"
               onPlaying={() => setPhase("playing")}
               onEnded={handleEnded}
-              onError={() => setPhase("error")}
+              onError={() => {
+                const video = videoRef.current;
+                if (closingRef.current || !video || !video.getAttribute("src")) {
+                  return;
+                }
+                setPhase("error");
+              }}
               onTimeUpdate={handleTimeUpdate}
             />
             <div className="gr-progress" aria-hidden="true">
@@ -368,10 +408,12 @@ export default function Greeting({ onClose }) {
           <div className="gr-bar">
             <div className="gr-bar-left">
               {phase === "pending" && (
-                <span className="gr-note">Loading the film&hellip;</span>
+                <span className="gr-note" aria-hidden="true">
+                  Loading the film&hellip;
+                </span>
               )}
               {phase === "error" && (
-                <span className="gr-note">
+                <span className="gr-note" aria-hidden="true">
                   The film couldn&rsquo;t play here.
                 </span>
               )}
@@ -401,6 +443,7 @@ export default function Greeting({ onClose }) {
               )}
               {phase === "ended" && (
                 <button
+                  ref={replayRef}
                   type="button"
                   className="gr-btn gr-btn-ghost"
                   onClick={() => start({ restart: true })}
@@ -422,6 +465,14 @@ export default function Greeting({ onClose }) {
           </div>
         </div>
       </div>
+
+      <p className="gr-sr" role="status">
+        {phase === "pending"
+          ? "Loading the film\u2026"
+          : phase === "error"
+            ? "The film couldn\u2019t play here."
+            : ""}
+      </p>
 
       <p id="gr-desc" className="gr-sr">
         A 15-second Christmas film: Santa&rsquo;s delivery console counts down
