@@ -1,0 +1,466 @@
+/* ---------- RayBox case study walkthrough ---------- */
+
+/* Screen switcher: accessible tabs, rounded screenshot, caption and zoom */
+
+.rb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-mid);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+[data-theme="dark"] .rb-tab {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rb-tab:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  color: var(--ink);
+}
+
+.rb-tab.is-on {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-text);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+.rb-tab.is-on:hover {
+  background: var(--btn-primary-bg-hover);
+  color: var(--btn-primary-text);
+}
+
+.rb-tab-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.rb-panel {
+  display: grid;
+  gap: clamp(14px, 1.8vw, 20px);
+  min-width: 0;
+}
+
+.rb-panel[hidden] {
+  display: none;
+}
+
+.rb-shot {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-mid);
+  background: #fbf8f2;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -34px rgba(25, 20, 16, 0.45);
+}
+
+.rb-shot[data-tone="dark"] {
+  background: #080c11;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 26px 54px -30px rgba(0, 0, 0, 0.7);
+}
+
+.rb-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rb-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.rb-info {
+  display: grid;
+  gap: 9px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.rb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rb-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-mid);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .rb-chip {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(25, 20, 16, 0.16);
+}
+
+.rb-chip.is-on {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-ink);
+}
+
+.rb-caption {
+  max-width: 78ch;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.rb-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--btn-bg);
+  box-shadow: var(--btn-shadow);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.rb-zoom svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.rb-zoom:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--btn-bg-hover);
+}
+
+.rb-zoom:active {
+  transform: translateY(1px);
+}
+
+/* The rule, broken down: three rule tiles, a mode rail and the proof note */
+
+.rb-rules-stage {
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+.rb-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 16px);
+}
+
+.rb-rule {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+  min-width: 0;
+}
+
+[data-theme="dark"] .rb-rule {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rb-rule-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.rb-glyph {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--accent-wash);
+  color: var(--ink-soft);
+}
+
+.rb-glyph svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.rb-rule-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.rb-rule h3 {
+  font-size: clamp(1.08rem, 1.4vw, 1.24rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.rb-rule p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.rb-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-mid);
+  background: color-mix(in srgb, var(--panel) 50%, transparent);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .rb-modes {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rb-mode {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+
+.rb-mode + .rb-mode {
+  border-left: 1px solid var(--line);
+}
+
+.rb-mode-num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.rb-mode h3 {
+  font-size: 1.06rem;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.rb-mode p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rb-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--mint) 28%, transparent);
+  background: color-mix(in srgb, var(--mint) 7%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.rb-note-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin-top: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mint) 18%, transparent);
+  color: var(--mint);
+}
+
+.rb-note-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.rb-note b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Three decisions: single-column deep dive with three points and CTAs */
+
+.cs-deep.rb-decisions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 28px);
+}
+
+.rb-decisions .cs-deep-copy {
+  gap: 14px;
+}
+
+.rb-decisions h2 {
+  max-width: 24ch;
+}
+
+.rb-decisions .cs-deep-points {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: 8px;
+}
+
+.rb-decisions .cs-deep-pt {
+  align-content: start;
+  gap: 12px;
+}
+
+.rb-decisions .cs-pt-num {
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.rb-decisions .cs-deep-pt b {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.rb-decisions .cs-deep-pt p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.rb-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 980px) {
+  .rb-rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rb-decisions .cs-deep-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .rb-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rb-mode + .rb-mode {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .rb-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rb-tab {
+    width: 100%;
+  }
+
+  .rb-panel-foot {
+    gap: 12px;
+  }
+
+  .rb-info {
+    flex-basis: 100%;
+  }
+
+  .rb-zoom {
+    width: 100%;
+  }
+
+  .rb-note {
+    padding: 12px 14px;
+  }
+
+  .rb-cta-row .btn {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    height: auto;
+    min-height: 44px;
+    padding-block: 10px;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-tab:hover,
+  .rb-zoom:hover,
+  .rb-zoom:active {
+    transform: none;
+  }
+}
