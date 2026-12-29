@@ -98,8 +98,8 @@ fires. The 18 static demo pages under `public/work/` are not tracked.
 1. Add a **URL prefix** property in Google Search Console for
    `https://tutul-abdurrahman.github.io/`.
 2. Verify with the **HTML tag** method: copy the `<meta name="google-site-verification" ...>`
-   tag and paste it in `index.html` where the comment marks it (or download the
-   HTML file and drop it in `public/`).
+   tag into the `<head>` of `index.html` (or download the HTML file and drop
+   it in `public/`). Re-verify if the tag ever needs refreshing.
 3. Push, wait for the deploy, then submit
    `https://tutul-abdurrahman.github.io/sitemap.xml` under **Sitemaps**.
 4. Check **Pages**, **Performance** (queries and clicks) and **URL inspection**

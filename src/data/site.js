@@ -1,5 +1,5 @@
-/* Paste your GA4 Measurement ID here (looks like G-ABC1234567) to turn on analytics. */
-export const GA_MEASUREMENT_ID = ''
+/* GA4 Measurement ID. Leave empty to disable analytics. */
+export const GA_MEASUREMENT_ID = 'G-HPN254PXJ3'
 
 export const EMAIL = 'tutul.abdurrahman@gmail.com'
 export const mailtoUrl = (subject = 'Project enquiry') =>
