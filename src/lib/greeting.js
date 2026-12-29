@@ -52,10 +52,6 @@ export function inNewYearRibbonWindow(now = new Date()) {
   return now.getMonth() === 0 && now.getDate() >= 8;
 }
 
-export function newYearTarget(now = new Date()) {
-  return new Date(newYearEventYear(now), 0, 1, 0, 0, 0, 0);
-}
-
 /* Countdown state for the modal: remaining time until local midnight and
    whether the celebration has started. `remainingMs` never goes negative. */
 export function newYearState(now = new Date()) {
@@ -143,9 +139,12 @@ export function completeNewYearGreeting(now = new Date()) {
 }
 
 /* Called when the visitor closes the January ribbon. Forced previews
-   (?ribbon=1) never persist. */
-export function dismissNewYearRibbon(now = new Date()) {
+   (?ribbon=1) never persist. Takes the event year the ribbon displayed so a
+   click after local midnight still files it under the year that was on screen. */
+export function dismissNewYearRibbon(
+  eventYear = newYearEventYear()
+) {
   if (typeof window === "undefined") return;
   if (ribbonMode() === "force") return;
-  writeSeen(RIBBON_PREFIX, newYearEventYear(now));
+  writeSeen(RIBBON_PREFIX, eventYear);
 }

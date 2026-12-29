@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { newYearRibbonInfo, dismissNewYearRibbon } from "../lib/greeting";
 import "../styles/newyear-ribbon.css";
 
@@ -30,11 +30,27 @@ function CloseIcon() {
    (Jan 8-31 local time). Dismissible once per browser; no modal, no media. */
 export default function NewYearRibbon() {
   const [info, setInfo] = useState(() => newYearRibbonInfo());
+  const dismissedRef = useRef(false);
+
+  /* a tab left open across midnight (Jan 7->8 or Jan 31->Feb 1) picks up or
+     drops the ribbon on the next minute tick, without polling anything costly */
+  useEffect(() => {
+    const sync = () => {
+      setInfo(dismissedRef.current ? null : newYearRibbonInfo());
+    };
+    const id = window.setInterval(sync, 60000);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
 
   if (!info) return null;
 
   const dismiss = () => {
-    dismissNewYearRibbon();
+    dismissedRef.current = true;
+    dismissNewYearRibbon(info.eventYear);
     setInfo(null);
     /* the close button unmounts with the ribbon; hand focus to the header
        brand instead of letting it drop to the page body */

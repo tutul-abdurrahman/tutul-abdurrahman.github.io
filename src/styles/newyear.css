@@ -776,9 +776,11 @@
   }
 }
 
-/* portrait phones and narrow tablets: the column takes the full width and
-   the height formula steps aside (the page has vertical room to spare) */
-@media (max-width: 760px) and (min-height: 620px) {
+/* small portrait phones: the column takes the full width once the viewport is
+   at least 620px tall. Kept to <=480px wide on purpose: at widths between
+   480px and 760px a full-width card is tall enough to overflow short windows
+   (e.g. 760x650, 600x620), so those stay on the height formula above. */
+@media (max-width: 480px) and (min-height: 620px) {
   .ny-inner {
     width: min(980px, 100%);
   }
