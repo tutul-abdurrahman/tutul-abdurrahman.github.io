@@ -72,11 +72,11 @@ Old URLs are preserved: `index.html`, `work.html`, `demos.html` and
 
 1. In Google Analytics, create a property and a **Web** data stream for
    `https://tutul-abdurrahman.github.io/`. Copy its Measurement ID (`G-XXXXXX`).
-2. Paste it in two places (one is enough):
+2. Set it in one of two ways:
    - `GA_MEASUREMENT_ID` in `src/data/site.js` (recommended, one file), or
    - set `VITE_GA_ID` as an environment variable for the build.
-3. Build and push to `main`. The tag loads only on the production host; it is
-   inert on `localhost`, `127.0.0.1` and `*.local`, and while the ID is empty.
+3. Build and push to `main`. The tag is inert on `localhost`, `127.0.0.1`,
+   `*.local` and `file:` URLs, and while the ID is empty.
 
 `src/lib/analytics.js` loads gtag, sends one page view per page with
 `page_location` stripped of `?theme=` and hash, and tracks these events:
