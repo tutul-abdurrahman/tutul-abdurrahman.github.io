@@ -40,12 +40,24 @@ export default function ProductCards() {
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
-            {product.href ? (
-              <span className="arrow-link product-cta">
-                {product.ctaLabel || "See both kits"}
-                <Arrow diag={product.external} />
-              </span>
-            ) : null}
+            <div className="product-links">
+              {product.href ? (
+                <span className="arrow-link product-cta">
+                  {product.ctaLabel || "See both kits"}
+                  <Arrow diag={product.external} />
+                </span>
+              ) : null}
+              {product.caseHref ? (
+                <a
+                  className="arrow-link product-case"
+                  href={product.caseHref}
+                  aria-label={`Read the ${product.name} case study`}
+                >
+                  Read case study
+                  <Arrow />
+                </a>
+              ) : null}
+            </div>
           </div>
 
           {product.href ? (

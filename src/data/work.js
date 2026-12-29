@@ -149,6 +149,7 @@ export const ownProducts = [
   {
     name: "Prompt kits",
     href: "/prompt-kit/",
+    caseHref: "/case-study/prompt-kits/",
     tags: ["On sale", "Own product"],
     lede: "Two prompt kits on Gumroad: 30+ landing page prompts at $49, and 13 one-page portfolio prompts at $19. Paste one prompt, get a finished page instead of a mood board.",
     body: "Swiss, Luxury, Bauhaus, NeoBrutalism, Editorial Serif and 25 more on the landing side. BentoBox, TerminalCLI, GalleryDark and 10 more for portfolios. Type, colour, spacing, components and motion are set before a single section gets written.",
