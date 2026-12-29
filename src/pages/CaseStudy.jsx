@@ -11,6 +11,10 @@ import ContactPanel from "../components/ContactPanel";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { PromptKitsWalkthrough } from "../components/PromptKitsWalkthrough";
+import { PortfolioRebuildWalkthrough } from "../components/PortfolioRebuildWalkthrough";
+import { RayBoxWalkthrough } from "../components/RayBoxWalkthrough";
+import { EarlierBasesWalkthrough } from "../components/EarlierBasesWalkthrough";
+import { ConceptCheckInWalkthrough } from "../components/ConceptCheckInWalkthrough";
 import Reveal from "../components/Reveal";
 import { caseStudies } from "../data/cases";
 
@@ -32,6 +36,10 @@ function Walkthrough({ slug, study, onZoom }) {
   if (slug === "centrum-hecht-opleidingen") return <CentrumWalkthrough study={study} onZoom={onZoom} />;
   if (slug === "uniloop") return <UniloopWalkthrough study={study} />;
   if (slug === "prompt-kits") return <PromptKitsWalkthrough study={study} onZoom={onZoom} />;
+  if (slug === "portfolio-rebuild") return <PortfolioRebuildWalkthrough study={study} onZoom={onZoom} />;
+  if (slug === "raybox") return <RayBoxWalkthrough study={study} onZoom={onZoom} />;
+  if (slug === "earlier-bases") return <EarlierBasesWalkthrough study={study} onZoom={onZoom} />;
+  if (slug === "check-in-concept") return <ConceptCheckInWalkthrough study={study} onZoom={onZoom} />;
   return <RentFlowWalkthrough study={study} onZoom={onZoom} />;
 }
 

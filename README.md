@@ -108,9 +108,9 @@ fires. The 18 static demo pages under `public/work/` are not tracked.
 ### SEO files
 
 - `public/robots.txt` allows all crawlers and points to the sitemap.
-- `public/sitemap.xml` lists all 26 indexable URLs (8 main pages and 18 demo
+- `public/sitemap.xml` lists all 30 indexable URLs (12 main pages and 18 demo
   pages). Add a `<url>` entry whenever a new page is added.
-- Each of the 8 entry HTML heads carries its canonical link, Open Graph and
+- Each of the 12 entry HTML heads carries its canonical link, Open Graph and
   Twitter cards with image dimensions, and JSON-LD structured data (Person and
   WebSite on home, CollectionPage and BreadcrumbList on Work and Prompt kits,
   CreativeWork and BreadcrumbList on case studies).
