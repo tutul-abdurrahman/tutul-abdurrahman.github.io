@@ -11,7 +11,7 @@ const SCREENS = [
     tab: "Daily grid · Light optics",
     alt: "RayBox daily 5×5 grid in Light optics",
     caption:
-      "A fresh 5×5 board in Light optics: stars, the exit portal and the row and column counts around the grid. Tap a cell to cycle / → \\ → empty; right-click marks empty cells.",
+      "A Daily 5×5 board part-way through in Light optics: stars, the exit portal and the row and column counts around the grid. Tap a cell to cycle / → \\ → ×, arrow keys move, and right-click or X marks a cell as empty.",
     tone: "light",
     mode: "Daily",
   },
@@ -43,7 +43,7 @@ const RULES = [
   {
     kind: "prisms",
     head: "Prisms",
-    body: "Two orientations, / and \\. Tap a cell to cycle / → \\ → empty; right-click marks a cell as empty.",
+    body: "Two orientations, / and \\. Tap a cell to cycle / → \\ → ×; right-click or X marks a cell as empty.",
   },
   {
     kind: "counts",
@@ -331,13 +331,20 @@ export function RayBoxWalkthrough({ study, onZoom }) {
 
                 <div className="rb-panel-foot">
                   <div className="rb-info">
-                    <div className="rb-chips" aria-label="Game modes">
+                    <div
+                      className="rb-chips"
+                      role="group"
+                      aria-label="Game modes"
+                    >
                       {MODES.map((mode) => (
                         <span
                           key={mode}
                           className={`rb-chip${mode === panel.mode ? " is-on" : ""}`}
                         >
                           {mode}
+                          {mode === panel.mode ? (
+                            <span className="rb-sr"> (shown)</span>
+                          ) : null}
                         </span>
                       ))}
                     </div>

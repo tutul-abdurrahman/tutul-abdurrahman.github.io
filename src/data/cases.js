@@ -449,7 +449,7 @@ export const caseStudies = {
       constraints: [
         { k: "Light first, dark as a swap", v: "Light paper is the default palette and [data-theme=\"dark\"] redefines the same tokens. An inline head script sets the theme before first paint, so there is no flash." },
         { k: "Tokens, not one-off CSS", v: "Ink, paper, ember accent, glass, radii, easing and four font roles live in one token file that every component reads from." },
-        { k: "One HTML entry per route", v: "A multi-page Vite build: home, Work, Prompt kits, demos and each case study ship as their own entry with their own meta." },
+        { k: "One HTML entry per route", v: "A multi-page Vite build: home, Work, Prompt kits and each case study ship as their own entry with their own meta; the old demos entry is a noindex redirect." },
       ],
     },
     outcome: "A hand-built React 19 and Vite 8 portfolio: light-first tokens with a dark swap, a glass and bento component system, thirteen HTML entries (twelve in the sitemap), eighteen live demo pages, and GA4, JSON-LD, robots.txt and a sitemap wired in.",

@@ -1,15 +1,18 @@
 # Abdur Rahman Tutul, portfolio
 
-Personal site for Abdur Rahman Tutul, a product designer in Dhaka. Dark bento
-layout with glass panels and two neon accents. React 19, Vite, hand-written CSS.
+Personal site for Abdur Rahman Tutul, a product designer in Dhaka. Light-first
+layout with glass panels, a dark token swap and one ember accent. React 19, Vite,
+hand-written CSS.
 
 ## Pages
 
 | Page | File | What it is |
 | --- | --- | --- |
 | Home | `index.html` | Hero, collaborations, selected work, own products, services, integrations, process, about, contact |
-| Client work | `work.html` | Full engagement ledger, Rebelslab and Zephyr groups, own products, integrations |
-| Demo library | `demos.html` | 18 self-initiated pages, all live |
+| Client work | `work/index.html` | Full engagement ledger, Rebelslab and Zephyr groups, own products, integrations |
+| Prompt kits | `prompt-kit/index.html` | The two prompt kits and 18 live single-file outputs |
+| Case studies | `case-study/<slug>/index.html` | Nine walkthrough pages (five client or own, four personal) |
+| Demo library | `demos/index.html` | Noindex redirect to Prompt kits; the 18 demo pages live at `/work/<slug>/` |
 
 The 18 demo pages are plain HTML under `public/work/<slug>/`. They are copied
 into `dist` unchanged, so their URLs stay `/work/<slug>/`.
@@ -17,7 +20,8 @@ into `dist` unchanged, so their URLs stay `/work/<slug>/`.
 ## Stack
 
 - React 19 and React DOM
-- Vite 8, multi-page build (`index.html`, `work.html`, `demos.html`)
+- Vite 8, multi-page build: 13 entry HTML files (`index.html`, `work/`, `prompt-kit/`,
+  `demos/` and `case-study/<slug>/`)
 - No CSS framework. Tokens, base, chrome, blocks and page rules live in
   `src/styles/`, imported through `src/styles/index.css`.
 - Fonts: Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono, Instrument Serif
@@ -27,18 +31,19 @@ into `dist` unchanged, so their URLs stay `/work/<slug>/`.
 
 ```
 src/
-  home.jsx  work.jsx  demos.jsx     entry points, one per page
-  pages/                            Home, Work, Demos
-  components/                       Header, Footer, product and integration blocks
-  data/                             site copy, work ledger, demo list
-  styles/                           tokens.css, base.css, chrome.css, blocks.css, pages.css
+  home.jsx  work.jsx  prompt-kit.jsx  case-study.jsx   entry points
+  pages/                            Home, Work, PromptKits, CaseStudy
+  components/                       Header, Footer, case walkthroughs, product and integration blocks
+  data/                             site copy, work ledger, cases, demo list
+  lib/                              analytics
+  styles/                           tokens.css, base.css, chrome.css, blocks.css, pages.css, per-case CSS
 public/
-  assets/                           client shots, logos, products, portrait, OG image
+  assets/                           client shots, logos, products, portrait, case screens, OG image
   work/                             18 static demo pages
 ```
 
-Copy lives in `src/data/`. Edit `site.js`, `work.js` or `demos.js` instead of
-hunting through JSX.
+Copy lives in `src/data/`. Edit `site.js`, `work.js`, `cases.js` or `demos.js`
+instead of hunting through JSX.
 
 ## Local development
 
@@ -47,8 +52,8 @@ npm install
 npm run dev
 ```
 
-Vite serves all three entries. `http://localhost:5173/`, `/work.html`,
-`/demos.html`.
+Vite serves every route: `http://localhost:5173/`, `/work/`, `/prompt-kit/`,
+`/demos/` and `/case-study/<slug>/`.
 
 Production check:
 
@@ -63,8 +68,8 @@ GitHub Pages, built by `.github/workflows/deploy.yml` on every push to `main`.
 The workflow uploads `dist` as a Pages artifact; Pages source must be set to
 "GitHub Actions" in the repository settings.
 
-Old URLs are preserved: `index.html`, `work.html`, `demos.html` and
-`/work/<slug>/` all keep their paths.
+URLs are directory paths (`/work/`, `/case-study/<slug>/`), so Pages serves
+them without extensions; the 18 `/work/<slug>/` demo URLs keep their paths.
 
 ## Analytics and SEO
 

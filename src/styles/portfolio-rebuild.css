@@ -544,6 +544,12 @@
   gap: clamp(20px, 2.6vw, 28px);
 }
 
+/* The point numbers sit on the glass, so pull the ember hue toward the ink
+   of the current theme; raw --case-hue falls under AA on light glass. */
+.pf-decisions .cs-pt-num {
+  color: color-mix(in srgb, var(--case-hue, var(--accent-ink)) 66%, var(--ink));
+}
+
 .pf-decisions-copy {
   gap: 14px;
 }

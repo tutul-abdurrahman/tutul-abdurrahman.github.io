@@ -1657,9 +1657,11 @@
   margin-top: 6px;
 }
 
-.own-more-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--lift-shadow);
+@media (hover: hover) and (pointer: fine) {
+  .own-more-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lift-shadow);
+  }
 }
 
 .own-more-card:hover h3,
@@ -1681,5 +1683,15 @@
 @media (max-width: 760px) {
   .own-more-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .own-more-card {
+    transition: none;
+  }
+
+  .own-more-card:hover {
+    transform: none;
   }
 }

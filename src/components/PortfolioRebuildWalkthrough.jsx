@@ -85,7 +85,7 @@ const DECISIONS = [
   {
     n: "02",
     head: "One HTML entry per route",
-    body: "The build is a multi-page Vite app: home, Work, Prompt kits, demos and every case study are separate entries with their own title, canonical, Open Graph tags and JSON-LD — thirteen entries in all.",
+    body: "The build is a multi-page Vite app: home, Work, Prompt kits and every case study ship as their own entry with a title, canonical, Open Graph tags and JSON-LD — twelve indexable pages, plus the old demos entry as a noindex redirect.",
   },
   {
     n: "03",
@@ -387,7 +387,7 @@ export function PortfolioRebuildWalkthrough({ study, onZoom }) {
               </div>
 
               <p className="pf-boot">
-                Theme bootstrap: an inline script in every HTML head reads{" "}
+                Theme bootstrap: an inline script in every app page head reads{" "}
                 <code className="pf-code">?theme=</code> or{" "}
                 <code className="pf-code">localStorage "tutul-theme"</code>{" "}
                 before first paint, so the page never flashes the wrong
