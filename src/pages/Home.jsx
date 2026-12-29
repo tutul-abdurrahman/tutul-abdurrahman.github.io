@@ -12,7 +12,7 @@ import SectionHead from '../components/SectionHead'
 import Flow from '../components/Flow'
 import { featured } from '../data/work'
 import { openEnquiry } from '../lib/enquiry'
-import { shouldShowGreeting } from '../lib/greeting'
+import { shouldShowNewYearGreeting } from '../lib/greeting'
 import {
   MAIL_PROJECT,
   services,
@@ -125,16 +125,17 @@ function FeatureCard({ item, index = 0 }) {
 export default function Home() {
   const [greeting, setGreeting] = useState(null)
 
-  /* Christmas card: asked for after the hero paints, and only in the Dec 24-26
-     window (or ?greeting=1). Outside the window no extra code or media loads. */
+  /* New Year card: asked for after the hero paints, and only while its
+     window is open (Dec 29-Jan 7, local time) or when forced with
+     ?greeting=1. Outside the window no extra code or media loads. */
   useEffect(() => {
     let alive = true
     let timer = 0
 
     const frame = requestAnimationFrame(() => {
       timer = window.setTimeout(() => {
-        if (!alive || !shouldShowGreeting()) return
-        import('../components/Greeting.jsx')
+        if (!alive || !shouldShowNewYearGreeting()) return
+        import('../components/NewYearGreeting.jsx')
           .then(({ default: Greeting }) => {
             if (alive) setGreeting({ Component: Greeting })
           })

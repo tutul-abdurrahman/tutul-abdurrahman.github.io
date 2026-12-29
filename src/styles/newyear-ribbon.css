@@ -1,0 +1,135 @@
+/* ============================================================
+   New Year ribbon — Jan 8-31, after the countdown modal closes.
+   A slim announcement strip above the sticky header; follows the
+   site's light/dark tokens (unlike the light-only greeting modal).
+   ============================================================ */
+
+.nyr {
+  position: relative;
+  z-index: 61;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(
+      120% 180% at 14% 0%,
+      var(--accent-wash),
+      transparent 62%
+    ),
+    color-mix(in srgb, var(--panel) 84%, var(--bg-2));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+
+.nyr-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 6px 56px;
+  box-sizing: border-box;
+}
+
+.nyr-mark {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.nyr-mark svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nyr-text {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 9px;
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.nyr-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nyr-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nyr-close {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  right: clamp(4px, 2vw, 16px);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nyr-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nyr-close:hover {
+  background: var(--accent-wash);
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ink);
+}
+
+.nyr-close:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .nyr-inner {
+    gap: 8px;
+    padding: 6px 48px;
+  }
+
+  .nyr-title {
+    font-size: 0.84rem;
+  }
+
+  .nyr-sub {
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyr-close {
+    transition: none;
+  }
+}

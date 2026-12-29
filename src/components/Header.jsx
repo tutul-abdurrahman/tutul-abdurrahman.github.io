@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MAIL_PROJECT, nav } from "../data/site";
 import Arrow from "./Arrow";
 import EnquiryDialog from "./EnquiryDialog";
+import NewYearRibbon from "./NewYearRibbon";
 import ThemeToggle from "./ThemeToggle";
 import { openEnquiry } from "../lib/enquiry";
 
@@ -56,7 +57,9 @@ export default function Header({ current = "home" }) {
   };
 
   return (
-    <header className={`site-head${stuck ? " is-stuck" : ""}`}>
+    <>
+      <NewYearRibbon />
+      <header className={`site-head${stuck ? " is-stuck" : ""}`}>
       <div className="shell head-inner">
         <a className="brand" href="/" aria-label="Abdur Rahman Tutul, home">
           <Mark />
@@ -144,6 +147,7 @@ export default function Header({ current = "home" }) {
         </div>
       </div>
       <EnquiryDialog />
-    </header>
+      </header>
+    </>
   );
 }

@@ -1,0 +1,981 @@
+/* ============================================================
+   New Year greeting overlay — live countdown + greeting film
+   Always light, even when the site runs data-theme="dark":
+   every colour here comes from the local --ny-* tokens on .ny,
+   never from the page's --ink/--bg/--accent tokens.
+   ============================================================ */
+
+.ny {
+  --ny-paper: #fdfbf5;
+  --ny-shade: #1b130d;
+  --ny-ink: #191410;
+  --ny-ink-soft: #3b322b;
+  --ny-muted: #6b5d52;
+  --ny-accent: #ff5a2b;
+  --ny-accent-ink: #b93a0e;
+  --ny-accent-deep: #e2461a;
+  --ny-on-accent: #1f0d06;
+  --ny-line: rgba(25, 20, 16, 0.12);
+  --ny-line-strong: rgba(25, 20, 16, 0.22);
+  --ny-wash: rgba(255, 90, 43, 0.09);
+  --ny-shadow: rgba(74, 44, 26, 0.42);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  padding: clamp(14px, 2.4vh, 28px) clamp(12px, 3vw, 40px);
+  color: var(--ny-ink);
+  font-family: var(--font-body);
+  color-scheme: light;
+  /* translucent light scrim + blur: the portfolio home stays visible under it */
+  background:
+    radial-gradient(
+      640px 460px at 86% 2%,
+      rgba(255, 132, 84, 0.2),
+      transparent 68%
+    ),
+    radial-gradient(
+      720px 540px at 4% 100%,
+      rgba(255, 198, 142, 0.24),
+      transparent 66%
+    ),
+    rgba(246, 243, 234, 0.76);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(8px) saturate(0.9);
+  backdrop-filter: blur(8px) saturate(0.9);
+  animation: ny-fade 0.45s var(--ease-out) backwards;
+  transition: opacity 0.22s ease;
+}
+
+.ny.is-closing {
+  opacity: 0;
+}
+
+/* the column width: on roomy viewports the height decides how wide the
+   film card can be; narrow portrait phones override this to full width */
+.ny-inner {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 100%, max(280px, calc((100vh - 470px) * 16 / 9)));
+  width: min(980px, 100%, max(280px, calc((100dvh - 470px) * 16 / 9)));
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+/* ---------- top row ---------- */
+
+.ny-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  animation: ny-drop 0.5s var(--ease-out) 0.06s backwards;
+}
+
+.ny-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1;
+}
+
+.ny-brand > svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--ny-accent);
+  filter: drop-shadow(0 2px 6px rgba(255, 90, 43, 0.35));
+}
+
+.ny-brand-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ny-ink);
+  white-space: nowrap;
+}
+
+.ny-brand-sep {
+  flex: none;
+  width: 1px;
+  height: 12px;
+  background: var(--ny-line-strong);
+}
+
+.ny-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ny-muted);
+  white-space: nowrap;
+}
+
+.ny-skip {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--ny-line);
+  background: rgba(253, 251, 245, 0.72);
+  color: var(--ny-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ny-skip:hover {
+  background: var(--ny-paper);
+  border-color: var(--ny-line-strong);
+}
+
+.ny-skip:focus-visible {
+  outline: 2px solid var(--ny-accent-ink);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ---------- stage ---------- */
+
+.ny-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8vh, 18px);
+  padding: clamp(8px, 2vh, 22px) 0;
+}
+
+/* ---------- clock block (the hero) ---------- */
+
+.ny-clock-block {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.2vh, 12px);
+  max-width: 100%;
+  padding: clamp(4px, 1vh, 10px) 0;
+  animation: ny-rise-soft 0.7s var(--ease-out) 0.14s backwards;
+}
+
+/* warm one-shot rings behind the clock when midnight lands */
+.ny-clock-block::before,
+.ny-clock-block::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  /* never wider than the clock itself, so the glow cannot push the overlay
+     into horizontal overflow on narrow phones */
+  width: min(100%, 860px);
+  aspect-ratio: 1.9 / 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 90, 43, 0.26),
+    rgba(255, 138, 92, 0.12) 54%,
+    transparent 76%
+  );
+}
+
+.ny.is-celebrate .ny-clock-block::before {
+  animation: ny-burst 1.7s var(--ease-out) both;
+}
+
+.ny.is-celebrate .ny-clock-block::after {
+  border: 1px solid rgba(255, 90, 43, 0.34);
+  background: transparent;
+  animation: ny-ring 1.9s var(--ease-out) 0.14s both;
+}
+
+.ny-title {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 1.5cqw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ny-ink-soft);
+  text-align: center;
+}
+
+.ny-title-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ny-accent);
+  box-shadow: 0 0 0 4px rgba(255, 90, 43, 0.16);
+  animation: ny-dot 1.6s var(--ease) infinite;
+}
+
+.ny-title-by {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2.2cqw, 1.45rem);
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--ny-accent-ink);
+}
+
+.ny-title-by em {
+  font: inherit;
+  color: inherit;
+}
+
+.ny.is-celebrate .ny-title {
+  flex-direction: column;
+  gap: clamp(2px, 0.5cqw, 6px);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.4cqw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-transform: none;
+  color: var(--ny-ink);
+}
+
+.ny-clock {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: clamp(2.3rem, 15cqw, 7rem);
+  font-weight: 500;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ny-ink);
+}
+
+.ny-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 0.5cqw, 5px);
+  min-width: 0;
+  padding: clamp(8px, 1.3cqw, 14px) clamp(5px, 1.15cqw, 16px)
+    clamp(7px, 1.1cqw, 12px);
+  border-radius: clamp(12px, 1.9cqw, 22px);
+  border: 1px solid var(--ny-line);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0) 48%
+    ),
+    var(--ny-paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(74, 44, 26, 0.06),
+    0 20px 36px -24px rgba(74, 44, 26, 0.38);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.ny-num {
+  display: block;
+  font-size: 1em;
+  line-height: 0.92;
+  animation: ny-tick 0.28s var(--ease-out) both;
+}
+
+.ny-unit-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 1.3cqw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ny-muted);
+  white-space: nowrap;
+}
+
+/* the ticking unit carries the ember accent */
+.ny-unit[data-unit="seconds"] {
+  border-color: rgba(255, 90, 43, 0.28);
+}
+
+.ny-unit[data-unit="seconds"] .ny-num {
+  color: var(--ny-accent-ink);
+}
+
+.ny.is-celebrate .ny-unit {
+  border-color: rgba(255, 90, 43, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(74, 44, 26, 0.06),
+    0 24px 44px -24px rgba(226, 70, 26, 0.45);
+}
+
+.ny.is-celebrate .ny-unit[data-unit="seconds"] .ny-num {
+  color: var(--ny-ink);
+}
+
+.ny-colon {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 0.32em;
+  margin-top: clamp(8px, 1.3cqw, 14px);
+  font-size: 1em;
+  line-height: 0.92;
+  color: var(--ny-muted);
+  animation: ny-blink 1s var(--ease) infinite;
+}
+
+.ny-colon:nth-child(4n) {
+  animation-delay: 0.5s;
+}
+
+/* ---------- film column: frame + control bar ---------- */
+
+.ny-filmcol {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ny-frame {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(14px, 1.8vw, 24px);
+  overflow: hidden;
+  background: var(--ny-shade);
+  isolation: isolate;
+  /* paper mat + hairline + warm lift: a light-mode card around a dark film */
+  box-shadow:
+    0 0 0 1px rgba(25, 20, 16, 0.16),
+    0 0 0 5px var(--ny-paper),
+    0 0 0 6px var(--ny-line),
+    0 34px 72px -30px var(--ny-shadow),
+    0 18px 36px -24px rgba(74, 44, 26, 0.36);
+  animation: ny-rise 0.8s var(--ease-out) 0.18s backwards;
+}
+
+/* soft inner ring so the film sits inside the card like a framed print */
+.ny-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 18px 34px -22px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.ny-poster,
+.ny-endcard,
+.ny-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ny-poster {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* the opening still sits under the film; the end card fades in above it
+   while the film is idle, has ended, or failed */
+.ny-endcard {
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  background: var(--ny-shade);
+  transition: opacity 0.32s ease;
+}
+
+.ny-frame.is-card .ny-endcard {
+  opacity: 1;
+}
+
+.ny-video {
+  opacity: 0;
+  background: var(--ny-shade);
+  transition: opacity 0.32s ease;
+}
+
+.ny-frame.is-playing .ny-video {
+  opacity: 1;
+}
+
+.ny-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.ny-frame.is-playing .ny-progress {
+  opacity: 1;
+}
+
+.ny-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--ny-accent-deep),
+    var(--ny-accent)
+  );
+}
+
+/* ---------- control bar ---------- */
+
+.ny-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 48px;
+  animation: ny-lift 0.7s var(--ease-out) 0.24s backwards;
+}
+
+.ny-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.ny-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ny-muted);
+}
+
+.ny-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ny-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.002em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.2s var(--ease-out),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.ny-btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.ny-btn:focus-visible {
+  outline: 2px solid var(--ny-accent-ink);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.ny-btn-primary {
+  min-height: 48px;
+  padding: 0 22px;
+  border-color: color-mix(in srgb, var(--ny-accent) 62%, #7a2200);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 255, 255, 0) 58%
+    ),
+    var(--ny-accent);
+  color: var(--ny-on-accent);
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 14px 28px -18px rgba(203, 62, 18, 0.62);
+}
+
+.ny-btn-primary svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.ny-btn-primary:hover {
+  transform: translateY(-1px);
+  border-color: var(--ny-accent);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.44),
+      rgba(255, 255, 255, 0) 58%
+    ),
+    var(--ny-accent-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 18px 32px -18px rgba(203, 62, 18, 0.72);
+}
+
+.ny-btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.ny-btn-ghost {
+  border-color: var(--ny-line);
+  background: rgba(253, 251, 245, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ny-btn-ghost:hover {
+  background: var(--ny-paper);
+  border-color: var(--ny-line-strong);
+}
+
+.ny-btn-ghost[aria-pressed="true"] {
+  border-color: rgba(255, 90, 43, 0.45);
+  background: var(--ny-wash);
+  color: var(--ny-accent-ink);
+}
+
+.ny-btn-soft {
+  border-color: rgba(255, 90, 43, 0.5);
+  background: rgba(255, 90, 43, 0.1);
+  color: var(--ny-accent-ink);
+  font-weight: 600;
+}
+
+.ny-btn-soft:hover {
+  background: rgba(255, 90, 43, 0.16);
+  border-color: var(--ny-accent);
+}
+
+.ny-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- small print for assistive tech ---------- */
+
+.ny-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes ny-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ny-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ny-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ny-rise-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ny-lift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ny-tick {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.16em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ny-blink {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes ny-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.55;
+  }
+}
+
+@keyframes ny-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84);
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes ny-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+/* the brand sub-line drops when the card column itself gets narrow */
+@container (max-width: 600px) {
+  .ny-brand-sep,
+  .ny-brand-sub {
+    display: none;
+  }
+}
+
+/* portrait phones and narrow tablets: the column takes the full width and
+   the height formula steps aside (the page has vertical room to spare) */
+@media (max-width: 760px) and (min-height: 620px) {
+  .ny-inner {
+    width: min(980px, 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .ny {
+    padding: max(12px, env(safe-area-inset-top)) 12px
+      max(14px, env(safe-area-inset-bottom));
+  }
+
+  .ny-stage {
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .ny-filmcol {
+    gap: 8px;
+  }
+
+  .ny-bar,
+  .ny-bar-left {
+    min-height: 46px;
+    gap: 8px;
+  }
+
+  .ny-btn {
+    padding: 0 15px;
+    font-size: 0.86rem;
+  }
+
+  .ny-btn-primary {
+    padding: 0 18px;
+    font-size: 0.9rem;
+  }
+
+  .ny-skip {
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* short viewports: compact single-column spacing */
+@media (max-height: 560px) {
+  .ny {
+    padding: 10px clamp(12px, 3vw, 40px);
+  }
+
+  .ny-stage {
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .ny-clock-block {
+    gap: 6px;
+    padding: 0;
+  }
+
+  .ny-head,
+  .ny-bar,
+  .ny-bar-left {
+    min-height: 44px;
+  }
+
+  .ny-btn,
+  .ny-btn-primary {
+    min-height: 44px;
+  }
+}
+
+/* landscape phones: clock on the left, film + controls on the right */
+@media (max-height: 560px) and (orientation: landscape) and (min-width: 640px) {
+  .ny {
+    padding: 10px clamp(12px, 3vw, 32px);
+  }
+
+  .ny-inner {
+    width: min(1080px, 100%);
+  }
+
+  .ny-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.47fr) minmax(0, 0.53fr);
+    align-items: center;
+    column-gap: clamp(14px, 2.4vw, 28px);
+    padding: 6px 0;
+  }
+
+  .ny-clock-block {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .ny-filmcol {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 8px;
+  }
+
+  .ny-clock {
+    font-size: clamp(2.375rem, 4.8vw, 3rem);
+  }
+
+  .ny-colon {
+    width: 0.28em;
+    margin-top: clamp(6px, 0.9vw, 9px);
+  }
+
+  .ny-unit {
+    gap: 4px;
+    padding: clamp(6px, 0.9vw, 9px) clamp(4px, 0.6vw, 7px)
+      clamp(5px, 0.8vw, 8px);
+    border-radius: 12px;
+  }
+
+  .ny-unit-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .ny-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .ny.is-celebrate .ny-title {
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  }
+
+  .ny-title-by {
+    font-size: 1rem;
+  }
+
+  .ny-bar {
+    gap: 6px 10px;
+  }
+
+  .ny-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.86rem;
+  }
+
+  .ny-btn-primary {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 0.9rem;
+  }
+
+  .ny-skip {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny,
+  .ny-head,
+  .ny-clock-block,
+  .ny-clock-block::before,
+  .ny-clock-block::after,
+  .ny-frame,
+  .ny-bar {
+    animation: none;
+  }
+
+  .ny-num,
+  .ny-colon,
+  .ny-title-dot {
+    animation: none;
+  }
+
+  .ny {
+    transition: none;
+  }
+
+  .ny-btn,
+  .ny-btn-primary svg,
+  .ny-skip,
+  .ny-video,
+  .ny-endcard,
+  .ny-progress,
+  .ny-unit {
+    transition: none;
+  }
+
+  .ny-btn-primary:hover,
+  .ny-btn:active {
+    transform: none;
+  }
+
+  .ny-btn-primary:hover svg {
+    transform: none;
+  }
+}
+
+
