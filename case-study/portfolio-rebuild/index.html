@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio rebuild case study, Abdur Rahman Tutul</title>
+    <meta
+      name="description"
+      content="Case study of rebuilding this portfolio in React 19 and Vite 8: light-first design tokens, hand-written CSS, thirteen HTML entries and GA4, JSON-LD and a sitemap wired in."
+    />
+    <meta property="og:title" content="Portfolio rebuild case study, Abdur Rahman Tutul" />
+    <meta
+      property="og:description"
+      content="Case study: this portfolio rebuilt on light-first tokens, hand-written CSS and one Vite route per project, with analytics and SEO built in."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tutul-abdurrahman.github.io/case-study/portfolio-rebuild/" />
+    <link rel="canonical" href="https://tutul-abdurrahman.github.io/case-study/portfolio-rebuild/" />
+    <meta property="og:site_name" content="Abdur Rahman Tutul" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://tutul-abdurrahman.github.io/assets/cases/screens/pf-hero.png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="920" />
+    <meta
+      property="og:image:alt"
+      content="Portfolio rebuild: light and dark home screens, design tokens and type specimen"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portfolio rebuild case study, Abdur Rahman Tutul" />
+    <meta
+      name="twitter:description"
+      content="Case study: this portfolio rebuilt on light-first tokens, hand-written CSS and one Vite route per project, with analytics and SEO built in."
+    />
+    <meta name="twitter:image" content="https://tutul-abdurrahman.github.io/assets/cases/screens/pf-hero.png" />
+    <meta name="theme-color" content="#f6f3ea" />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var saved = localStorage.getItem("tutul-theme");
+          var theme = q === "dark" || q === "light" ? q : saved === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", theme === "dark" ? "#0b0908" : "#f6f3ea");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306090a'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='%23ff5a2b' text-anchor='middle'%3EART%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "name": "Portfolio rebuild",
+            "headline": "Portfolio rebuild case study, Abdur Rahman Tutul",
+            "description": "Case study of rebuilding this portfolio in React 19 and Vite 8: light-first design tokens, hand-written CSS, thirteen HTML entries and GA4, JSON-LD and a sitemap wired in.",
+            "url": "https://tutul-abdurrahman.github.io/case-study/portfolio-rebuild/",
+            "author": { "@id": "https://tutul-abdurrahman.github.io/#person" },
+            "publisher": { "@id": "https://tutul-abdurrahman.github.io/#person" },
+            "inLanguage": "en",
+            "genre": "Case study"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://tutul-abdurrahman.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Client work",
+                "item": "https://tutul-abdurrahman.github.io/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Portfolio rebuild",
+                "item": "https://tutul-abdurrahman.github.io/case-study/portfolio-rebuild/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-case="portfolio-rebuild"></div>
+    <script type="module" src="/src/case-study.jsx"></script>
+  </body>
+</html>

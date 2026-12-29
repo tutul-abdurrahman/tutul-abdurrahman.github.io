@@ -177,6 +177,7 @@ export const ownProducts = [
     href: "https://tutul-abdurrahman.itch.io/raybox",
     external: true,
     ctaLabel: "Play on itch.io",
+    caseHref: "/case-study/raybox/",
     tags: ["Live · Free", "Own game"],
     lede: "60-second 5×5 laser and glass-prism logic puzzle playable free in the browser. Every grid has a verified unique solution with zero guesswork.",
     body: "Place 3D prisms (/ or \\) to bend the beam through every star to the exit portal while matching exact row and column counts. Ships with Daily Grid streaks, progressive Campaign Levels, Practice mode, synthesized sound, and Light/Dark optics themes.",

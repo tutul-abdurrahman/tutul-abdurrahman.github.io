@@ -314,6 +314,30 @@ export default function Work() {
             />
 
             <ProductCards />
+
+            <div className="own-more">
+              <p className="label">More from my own desk</p>
+              <div className="own-more-grid">
+                <a className="own-more-card glass" href="/case-study/portfolio-rebuild/">
+                  <span className="label">This site</span>
+                  <h3>Portfolio rebuild</h3>
+                  <p className="sm">Light-first tokens, hand-written CSS and one route per project.</p>
+                  <span className="arrow-link">Read case study <Arrow /></span>
+                </a>
+                <a className="own-more-card glass" href="/case-study/earlier-bases/">
+                  <span className="label">Earlier work</span>
+                  <h3>Earlier bases</h3>
+                  <p className="sm">Product bases I used to design, redrawn as labelled concept recreations.</p>
+                  <span className="arrow-link">Read case study <Arrow /></span>
+                </a>
+                <a className="own-more-card glass" href="/case-study/check-in-concept/">
+                  <span className="label">Self-initiated concept</span>
+                  <h3>Check-in concept</h3>
+                  <p className="sm">Conference check-in designed as an exercise. Fictional brand, not a client project.</p>
+                  <span className="arrow-link">Read case study <Arrow /></span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
