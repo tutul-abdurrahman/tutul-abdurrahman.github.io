@@ -51,7 +51,7 @@ export default function ProductCards() {
                 <a
                   className="arrow-link product-case"
                   href={product.caseHref}
-                  aria-label={`Read the ${product.name} case study`}
+                  aria-label={`Read case study: ${product.name}`}
                 >
                   Read case study
                   <Arrow />

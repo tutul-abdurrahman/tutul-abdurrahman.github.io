@@ -133,11 +133,10 @@ function DemoCard({ item, interactive, onZoom }) {
   );
 }
 
-export function PromptKitsWalkthrough({ study, onZoom }) {
+export function PromptKitsWalkthrough({ onZoom }) {
   const [kitIdx, setKitIdx] = useState(0);
   const tabRefs = useRef([]);
   const interactive = typeof onZoom === "function";
-  const kit = KIT_PANELS[kitIdx];
 
   function handleTabKey(event, idx) {
     const last = KIT_PANELS.length - 1;
@@ -168,7 +167,7 @@ export function PromptKitsWalkthrough({ study, onZoom }) {
             </p>
           </Reveal>
 
-          <Reveal className="cs-stage glass pk-stage">
+          <Reveal className="cs-stage glass">
             <div className="pk-tabs" role="tablist" aria-label="Prompt kits">
               {KIT_PANELS.map((panel, idx) => (
                 <button
@@ -194,50 +193,54 @@ export function PromptKitsWalkthrough({ study, onZoom }) {
               ))}
             </div>
 
-            <div
-              className="pk-panel"
-              role="tabpanel"
-              id={`pk-panel-${kit.key}`}
-              aria-labelledby={`pk-tab-${kit.key}`}
-            >
-              <div className="pk-panel-head">
-                <div className="pk-panel-copy">
-                  <span className="chip chip-live">{kit.label}</span>
-                  <h3>{kit.title}</h3>
-                  <p className="cs-stage-desc">{kit.note}</p>
-                  <span className="chip pk-count">
-                    {kit.prompts} prompts · {kit.items.length} shown
-                  </span>
+            {KIT_PANELS.map((panel, idx) => (
+              <div
+                key={panel.key}
+                className="pk-panel"
+                role="tabpanel"
+                id={`pk-panel-${panel.key}`}
+                aria-labelledby={`pk-tab-${panel.key}`}
+                hidden={idx !== kitIdx}
+              >
+                <div className="pk-panel-head">
+                  <div className="pk-panel-copy">
+                    <span className="chip chip-live">{panel.label}</span>
+                    <h3>{panel.title}</h3>
+                    <p className="cs-stage-desc">{panel.note}</p>
+                    <span className="chip pk-count">
+                      {panel.prompts} prompts · {panel.items.length} shown
+                    </span>
+                  </div>
+
+                  <div className="pk-panel-actions">
+                    <a
+                      className="btn btn-primary"
+                      href={panel.url}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {panel.cta}
+                      <Arrow diag />
+                    </a>
+                    <a className="btn btn-ghost" href="/prompt-kit/">
+                      See both kits
+                      <Arrow />
+                    </a>
+                  </div>
                 </div>
 
-                <div className="pk-panel-actions">
-                  <a
-                    className="btn btn-primary"
-                    href={kit.url}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    {kit.cta}
-                    <Arrow diag />
-                  </a>
-                  <a className="btn btn-ghost" href="/prompt-kit/">
-                    See both kits
-                    <Arrow />
-                  </a>
+                <div className={`pk-grid pk-grid--${panel.key}`}>
+                  {panel.items.map((item) => (
+                    <DemoCard
+                      key={item.slug}
+                      item={item}
+                      interactive={interactive}
+                      onZoom={onZoom}
+                    />
+                  ))}
                 </div>
               </div>
-
-              <div className={`pk-grid pk-grid--${kit.key}`}>
-                {kit.items.map((item) => (
-                  <DemoCard
-                    key={item.slug}
-                    item={item}
-                    interactive={interactive}
-                    onZoom={onZoom}
-                  />
-                ))}
-              </div>
-            </div>
+            ))}
           </Reveal>
         </div>
       </section>

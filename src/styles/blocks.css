@@ -996,10 +996,6 @@
   outline-offset: 4px;
 }
 
-.product:hover .product-case:not(:hover) {
-  color: var(--ink);
-}
-
 @media (max-width: 900px) {
   .product,
   .product--alt {

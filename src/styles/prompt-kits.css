@@ -64,6 +64,10 @@
   min-width: 0;
 }
 
+.pk-panel[hidden] {
+  display: none;
+}
+
 .pk-panel-head {
   display: flex;
   flex-wrap: wrap;
@@ -203,8 +207,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 11px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   background: rgba(12, 10, 9, 0.78);
   -webkit-backdrop-filter: blur(10px);
@@ -615,8 +619,8 @@
     top: 6px;
     right: 6px;
     justify-content: center;
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0 9px;
   }
 

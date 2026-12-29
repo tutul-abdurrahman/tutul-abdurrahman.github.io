@@ -163,11 +163,11 @@ export const ownProducts = [
         },
         {
           src: "/assets/shots/editorial-serif.webp",
-          label: "Landing kit · Editorial Serif ($49)",
+          label: "Portfolio kit · Editorial Serif ($19)",
         },
         {
           src: "/assets/shots/bento.webp",
-          label: "Portfolio kit · Bento ($19)",
+          label: "Landing kit · Bento ($49)",
         },
       ],
     },
