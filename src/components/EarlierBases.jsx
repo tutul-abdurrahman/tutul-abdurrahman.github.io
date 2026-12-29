@@ -37,7 +37,7 @@ function PinIcon() {
   )
 }
 
-function Planner() {
+export function Planner() {
   const uid = useId()
   const [visitorId, setVisitorId] = useState(visitors[0].id)
   const [wFit, setWFit] = useState(70)

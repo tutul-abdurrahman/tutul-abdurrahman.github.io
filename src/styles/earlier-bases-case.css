@@ -1,0 +1,109 @@
+/* ---------- Earlier bases case study walkthrough ----------
+   Mounts the existing planner and base cards inside the case-study page and
+   adds the decisions panel. The planner and card looks live in
+   earlier-bases.css; this file only holds wrapper spacing, the disclosure
+   note and the decisions layout. */
+
+/* The planner was built for a section band. Inside a band head it keeps its
+   own panel, so only tighten the seam between it and the note under it. */
+
+.ebc-planner {
+  display: grid;
+  gap: 12px;
+}
+
+.ebc-planner .eb-planner {
+  margin-bottom: 0;
+}
+
+/* Disclosure note under the planner and under the base-card grid */
+
+.ebc-note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 78ch;
+  margin-top: clamp(14px, 1.8vw, 18px);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.ebc-note::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-0.28em);
+}
+
+.ebc-planner .ebc-note {
+  margin-top: 0;
+}
+
+/* Decisions: heading on the left, the three points on the right, CTA row
+   across the foot. Same glass panel as the other case studies. */
+
+.cs-deep.ebc-decisions {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  grid-template-areas:
+    "head points"
+    "cta cta";
+  align-items: start;
+  gap: clamp(20px, 2.6vw, 30px) clamp(24px, 3.6vw, 52px);
+}
+
+.ebc-decisions .cs-deep-copy {
+  grid-area: head;
+  align-content: start;
+}
+
+.ebc-decisions .cs-deep-points {
+  grid-area: points;
+  margin-top: 0;
+}
+
+/* The point numbers sit on tinted glass, so pull the case hue toward the ink
+   of the current theme: olive, teal and blue all clear AA this way. */
+.ebc-decisions .cs-pt-num {
+  color: color-mix(in srgb, var(--case-hue, var(--accent-ink)) 66%, var(--ink));
+}
+
+.ebc-cta-row {
+  grid-area: cta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .cs-deep.ebc-decisions {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "points"
+      "cta";
+  }
+}
+
+@media (max-width: 640px) {
+  /* the pinned note wraps under the label on phones; drop the leading dot so
+     it does not start a line on its own */
+  .ebc-planner .eb-pin-note::before {
+    content: none;
+  }
+
+  .ebc-cta-row .btn {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    height: auto;
+    min-height: 44px;
+    padding-block: 10px;
+    white-space: normal;
+    text-align: left;
+  }
+}
