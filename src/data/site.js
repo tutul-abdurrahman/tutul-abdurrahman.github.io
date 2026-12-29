@@ -1,3 +1,6 @@
+/* Paste your GA4 Measurement ID here (looks like G-ABC1234567) to turn on analytics. */
+export const GA_MEASUREMENT_ID = ''
+
 export const EMAIL = 'tutul.abdurrahman@gmail.com'
 export const mailtoUrl = (subject = 'Project enquiry') =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`
