@@ -66,7 +66,7 @@ export default function NewYearRibbon() {
           <Spark />
         </span>
         <p className="nyr-text">
-          <span className="nyr-title">Happy New Year {info.eventYear}</span>
+          <span className="nyr-title">Happy New Year {info.eventYear}</span>{" "}
           <span className="nyr-sub">from Tutul</span>
         </p>
         <button
