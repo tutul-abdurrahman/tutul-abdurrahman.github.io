@@ -10,6 +10,7 @@ import {
 import ContactPanel from "../components/ContactPanel";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import { PromptKitsWalkthrough } from "../components/PromptKitsWalkthrough";
 import Reveal from "../components/Reveal";
 import { caseStudies } from "../data/cases";
 
@@ -30,6 +31,7 @@ function Walkthrough({ slug, study, onZoom }) {
   if (slug === "zappcontact") return <ZappWalkthrough study={study} onZoom={onZoom} />;
   if (slug === "centrum-hecht-opleidingen") return <CentrumWalkthrough study={study} onZoom={onZoom} />;
   if (slug === "uniloop") return <UniloopWalkthrough study={study} />;
+  if (slug === "prompt-kits") return <PromptKitsWalkthrough study={study} onZoom={onZoom} />;
   return <RentFlowWalkthrough study={study} onZoom={onZoom} />;
 }
 

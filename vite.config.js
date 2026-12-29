@@ -17,6 +17,7 @@ export default defineConfig({
         caseCentrum: `${here}case-study/centrum-hecht-opleidingen/index.html`,
         caseUniloop: `${here}case-study/uniloop/index.html`,
         caseRentFlow: `${here}case-study/rentflow/index.html`,
+        casePromptKits: `${here}case-study/prompt-kits/index.html`,
       },
     },
   },
